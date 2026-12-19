@@ -1,0 +1,28 @@
+{
+  "n": 541909,
+  "duplicate": 5268,
+  "missing_id": 135080,
+  "raw": "9747747.9340",
+  "merchandise": "9793397.2430",
+  "exceptions": "-45649.3090",
+  "groups": [
+    [
+      "adjustment",
+      2517
+    ],
+    [
+      "fee",
+      2895
+    ],
+    [
+      "return",
+      8704
+    ],
+    [
+      "sale",
+      527793
+    ]
+  ],
+  "full_seconds": 47.9,
+  "replay_month_rebuild_marts_seconds": 4.2
+}

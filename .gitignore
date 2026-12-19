@@ -1,0 +1,12 @@
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+*.duckdb*
+*.parquet
+*.onnx
+*.gguf
+retail.zip
+tokenizer.json
+node_modules/
