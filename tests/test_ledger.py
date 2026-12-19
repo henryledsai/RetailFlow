@@ -1,4 +1,4 @@
-from src.analysis import *
+from python.analysis import *
 
 
 def fixture():

@@ -28,13 +28,13 @@ def fetch():
 
 def build(metrics, data):
     def read(file):
-        return Path("web", file).read_text(encoding="utf8")
+        return Path("frontend", file).read_text(encoding="utf8")
 
     name = config["name"]
     payload = json.dumps(
         dict(metrics=metrics, **data), allow_nan=False, separators=(",", ":")
     ).replace("</", "<\\/")
-    font = base64.b64encode(Path("web/manrope.woff2").read_bytes()).decode()
+    font = base64.b64encode(Path("frontend/manrope.woff2").read_bytes()).decode()
     out = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} · Henry Le</title><meta name="description" content="{config['description']}"><meta name="author" content="Henry Le"><meta property="og:image" content="https://henryledsai.github.io/{name}/cover.png"><link rel="icon" href="data:,">
 <style>/*{read('manrope.txt')}*/
@@ -84,7 +84,7 @@ if __name__ == "__main__":
     elif cmd in ["data", "all", "analyze", "train", "evaluate", "build"]:
         fetch()
         if cmd != "data":
-            from src.analysis import run
+            from python.analysis import run
 
             Path("reports").mkdir(exist_ok=True)
             export(*run())

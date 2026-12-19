@@ -1,13 +1,23 @@
 # RetailFlow
 
 **Henry Le · DuckDB · SQL · Python**  
-[Open the dashboard](https://henryledsai.github.io/RetailFlow/) · [Metrics](reports/metrics.json) · [Analysis](src/analysis.py) · [Mobile view](reports/390.png)
+[Open the dashboard](https://henryledsai.github.io/RetailFlow/) · [Metrics](reports/metrics.json) · [Analysis](python/analysis.py) · [Mobile view](reports/390.png)
 
 How much of the November revenue change came from sales versus refunds, and which customers came back?
 
 Từ 541.909 dòng giao dịch đến doanh thu thuần, giá trị đơn hàng và tỷ lệ mua lại. Chọn tháng, thị trường hoặc nhóm khách để truy ngược từng chỉ số về SQL.
 
 [![RetailFlow dashboard](docs/cover.png)](https://henryledsai.github.io/RetailFlow/)
+
+## Research notebook
+
+[Explore the executed notebook](notebooks/study.ipynb) · [SQL](sql/) · [Dashboard source](frontend/)
+
+![Evaluation and error analysis](reports/figures/evaluation.png)
+
+Open the notebook on GitHub to inspect the outputs. To reproduce it locally, use the Python environment below, install `pip install -r notebooks/requirements.txt`, then run `jupyter lab notebooks/study.ipynb` from the repository root. Run `python pipeline.py data` first for the source workbook.
+
+The Python modules live in `python/`. The pipeline assembles the HTML in `docs/` from the editable frontend and analysis results. Only the generated HTML is excluded from language counts.
 
 ## Findings
 
@@ -27,7 +37,7 @@ flowchart LR
   Cohorts --> Dashboard
 ~~~
 
-The grain is one input line, identified by archive hash and spreadsheet row number. Preserve 5,268 duplicate-looking rows because a repeated product line need not be an error. [SQL](src/mart.sql) separates adjustments, nonpositive prices, known fee codes, negative quantities and cancellations. Returns are recognized in the processing month. Customer identifiers are pseudonymized inside the local warehouse. Keep the local database private.
+The grain is one input line, identified by archive hash and spreadsheet row number. Preserve 5,268 duplicate-looking rows because a repeated product line need not be an error. [SQL](sql/mart.sql) separates adjustments, nonpositive prices, known fee codes, negative quantities and cancellations. Returns are recognized in the processing month. Customer identifiers are pseudonymized inside the local warehouse. Keep the local database private.
 
 Gross is the sum of positive merchandise lines. Refunds are the absolute value of negative lines. AOV divides gross by distinct sales invoices. The 135,080 lines without customer IDs can affect revenue, never customer counts. Retention divides unique repeat buyers by the original cohort size within a market. The final incomplete month and future cells are masked. December 2010 is left-censored. The date filters affect revenue only.
 
@@ -59,4 +69,4 @@ For optional browser tests, install Node.js 20+, run `npm install --no-save play
 
 [D. Chen, UCI Online Retail](https://doi.org/10.24432/C5BW33), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Aggregated and transformed. Fee classification is a reporting convention, not audited accounting advice.
 
-Versions, input hashes and sources are in [requirements.txt](requirements.txt) and [project.json](project.json). Typography uses [Manrope](web/manrope.txt).
+Versions, input hashes and sources are in [requirements.txt](requirements.txt) and [project.json](project.json). Typography uses [Manrope](frontend/manrope.txt).

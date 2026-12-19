@@ -1,7 +1,7 @@
 import pandas as pd, duckdb, zipfile, time, hashlib
 from pathlib import Path
 
-SQL = Path(__file__).with_name("mart.sql").read_text()
+SQL = (Path(__file__).resolve().parents[1] / "sql/mart.sql").read_text()
 
 
 def ingest(db, batch):
