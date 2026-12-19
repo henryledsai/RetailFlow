@@ -1,6 +1,8 @@
 # RetailFlow
 
-**Henry Le · DuckDB · SQL · Python**  
+**Project owner · [Henry Le](https://github.com/henryledsai)**
+
+DuckDB · SQL · Python
 [Open the dashboard](https://henryledsai.github.io/RetailFlow/) · [Metrics](reports/metrics.json) · [Analysis](python/analysis.py) · [Mobile view](reports/390.png)
 
 How much of the November revenue change came from sales versus refunds, and which customers came back?
