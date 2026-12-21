@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id),
   main = $("app"),
   M = D.metrics;
-let en = false,
+let en = new URLSearchParams(location.search).get("lang") === "en",
   page = 0;
 const t = (v, e) => (en ? e : v),
   fmt = (n, k = 0) =>
@@ -123,6 +123,7 @@ function plot(
 function draw() {
   document.documentElement.lang = en ? "en" : "vi";
   $("lang").textContent = en ? "VI" : "EN";
+  $("lang").setAttribute("aria-label", en ? "VI — Chuyển sang tiếng Việt" : "EN — Switch to English");
   $("nav").innerHTML = tabs()
     .map((s, i) =>
       btn(s, "page=" + i + ";draw()", false).replace(
@@ -135,6 +136,10 @@ function draw() {
 }
 $("lang").onclick = () => {
   en = !en;
+  const url = new URL(location.href);
+  if (en) url.searchParams.set("lang", "en");
+  else url.searchParams.delete("lang");
+  if (location.protocol.startsWith("http")) history.replaceState(history.state, "", url);
   draw();
 };
 let timer;
